@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Algorithm Visualizer</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="page-shell">
+    <header class="hero">
+      <p class="eyebrow">Sorting Algorithms</p>
+      <h1>Algorithm Visualizer</h1>
+      <p class="hero-copy">
+        Generate a random array, tune the size and animation speed, and watch
+        five classic sorting algorithms reorder the bars in real time.
+      </p>
+    </header>
+
+    <section class="controls" aria-label="Visualizer controls">
+      <button id="generate" class="primary">Generate Array</button>
+
+      <label class="range-control" for="size">
+        <span>Array Size</span>
+        <strong id="size-value">30</strong>
+      </label>
+      <input type="range" id="size" min="10" max="80" value="30" />
+
+      <label class="range-control" for="speed">
+        <span>Speed</span>
+        <strong id="speed-value">50</strong>
+      </label>
+      <input type="range" id="speed" min="1" max="200" value="50" />
+
+      <div class="algorithm-buttons">
+        <button id="bubble">Bubble Sort</button>
+        <button id="selection">Selection Sort</button>
+        <button id="insertion">Insertion Sort</button>
+        <button id="merge">Merge Sort</button>
+        <button id="quick">Quick Sort</button>
+      </div>
+    </section>
+
+    <section class="legend" aria-label="Bar color legend">
+      <span><i class="swatch default"></i>Default</span>
+      <span><i class="swatch compare"></i>Comparing</span>
+      <span><i class="swatch focus"></i>Focus / Pivot</span>
+      <span><i class="swatch sorted"></i>Sorted</span>
+    </section>
+
+    <div id="array-container" aria-label="Sorting bars"></div>
+    <div class="sound-note">Click any sort button once to enable browser audio.</div>
+  </div>
+
+  <script src="utils/sleep.js"></script>
+  <script src="utils/swap.js"></script>
+  <script src="utils/barUtils.js"></script>
+
+  <script src="algorithms/bubble.js"></script>
+  <script src="algorithms/selection.js"></script>
+  <script src="algorithms/insertion.js"></script>
+  <script src="algorithms/merge.js"></script>
+  <script src="algorithms/quick.js"></script>
+
+  <script src="script.js"></script>
+</body>
+</html>
