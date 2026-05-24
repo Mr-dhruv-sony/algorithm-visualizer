@@ -18,6 +18,7 @@ async function merge(arr, left, mid, right) {
     resetBarColors();
     colorBar(i, "compare");
     colorBar(j, "focus");
+    incrementComparisons();
     playTone(arr[i], 0.035, "square", 0.018);
     playTone(arr[j], 0.035, "sine", 0.018);
     await sleep(getDelay());
@@ -43,6 +44,7 @@ async function merge(arr, left, mid, right) {
 
   for (let index = left; index <= right; index += 1) {
     arr[index] = temp[index - left];
+    incrementWrites();
     updateBar(index, arr[index]);
     colorBar(index, "sorted");
     playTone(arr[index], 0.05, "triangle", 0.025);

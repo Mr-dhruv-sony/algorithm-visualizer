@@ -6,14 +6,15 @@
   <title>Algorithm Visualizer</title>
   <link rel="stylesheet" href="style.css" />
 </head>
-<body>
+<body data-theme="ocean">
   <div class="page-shell">
     <header class="hero">
       <p class="eyebrow">Sorting Algorithms</p>
       <h1>Algorithm Visualizer</h1>
       <p class="hero-copy">
-        Generate a random array, tune the size and animation speed, and watch
-        five classic sorting algorithms reorder the bars in real time.
+        Generate a random array, tune the size and animation speed, and explore
+        eight classic sorting algorithms with guided playback, theory notes,
+        live metrics, and sound feedback.
       </p>
     </header>
 
@@ -24,7 +25,7 @@
         <span>Array Size</span>
         <strong id="size-value">30</strong>
       </label>
-      <input type="range" id="size" min="10" max="80" value="30" />
+      <input type="range" id="size" min="10" max="96" value="30" />
 
       <label class="range-control" for="speed">
         <span>Speed</span>
@@ -32,12 +33,38 @@
       </label>
       <input type="range" id="speed" min="1" max="200" value="50" />
 
+      <button id="sound-toggle" type="button" aria-pressed="true">Sound On</button>
+
+      <label class="range-control" for="volume">
+        <span>Volume</span>
+        <strong id="volume-value">40%</strong>
+      </label>
+      <input type="range" id="volume" min="0" max="100" value="40" />
+
+      <label class="range-control" for="theme">
+        <span>Theme</span>
+        <strong id="theme-value">Ocean</strong>
+      </label>
+      <select id="theme" aria-label="Color theme">
+        <option value="ocean">Ocean</option>
+        <option value="sunset">Sunset</option>
+        <option value="forest">Forest</option>
+      </select>
+
+      <div class="playback-controls" aria-label="Playback controls">
+        <button id="pause-toggle" type="button">Pause</button>
+        <button id="step" type="button">Step</button>
+      </div>
+
       <div class="algorithm-buttons">
         <button id="bubble">Bubble Sort</button>
         <button id="selection">Selection Sort</button>
         <button id="insertion">Insertion Sort</button>
         <button id="merge">Merge Sort</button>
         <button id="quick">Quick Sort</button>
+        <button id="heap">Heap Sort</button>
+        <button id="shell">Shell Sort</button>
+        <button id="radix">Radix Sort</button>
       </div>
     </section>
 
@@ -48,8 +75,72 @@
       <span><i class="swatch sorted"></i>Sorted</span>
     </section>
 
+    <section class="insights" aria-label="Algorithm details and run statistics">
+      <article class="info-card algorithm-card">
+        <p class="card-label">Current Algorithm</p>
+        <h2 id="algorithm-name">Bubble Sort</h2>
+        <p id="algorithm-summary" class="card-copy">
+          Repeatedly compares adjacent values and swaps them until larger values bubble to the end.
+        </p>
+        <div class="complexity-grid">
+          <div>
+            <span>Best</span>
+            <strong id="best-case">O(n)</strong>
+          </div>
+          <div>
+            <span>Average</span>
+            <strong id="average-case">O(n^2)</strong>
+          </div>
+          <div>
+            <span>Worst</span>
+            <strong id="worst-case">O(n^2)</strong>
+          </div>
+          <div>
+            <span>Space</span>
+            <strong id="space-case">O(1)</strong>
+          </div>
+        </div>
+      </article>
+
+      <article class="info-card theory-card">
+        <p class="card-label">Learning Notes</p>
+        <div class="theory-tags">
+          <span id="algorithm-family">Exchange</span>
+          <span id="algorithm-stability">Stable</span>
+          <span id="algorithm-storage">In-place</span>
+        </div>
+        <ul id="theory-list" class="theory-list">
+          <li>Adjacent comparisons make every movement easy to trace visually.</li>
+          <li>Best for understanding the mechanics of swaps and sorted suffixes.</li>
+          <li>Useful as a baseline before moving to divide-and-conquer techniques.</li>
+        </ul>
+      </article>
+
+      <article class="info-card stats-card">
+        <p class="card-label">Run Statistics</p>
+        <div class="stats-grid">
+          <div>
+            <span>Comparisons</span>
+            <strong id="comparisons-count">0</strong>
+          </div>
+          <div>
+            <span>Swaps</span>
+            <strong id="swaps-count">0</strong>
+          </div>
+          <div>
+            <span>Writes</span>
+            <strong id="writes-count">0</strong>
+          </div>
+          <div>
+            <span>Elapsed</span>
+            <strong id="elapsed-time">0.00s</strong>
+          </div>
+        </div>
+      </article>
+    </section>
+
     <div id="array-container" aria-label="Sorting bars"></div>
-    <div class="sound-note">Click any sort button once to enable browser audio.</div>
+    <div id="sound-note" class="sound-note">Click any sort button once to enable browser audio.</div>
   </div>
 
   <script src="utils/sleep.js"></script>
@@ -61,6 +152,9 @@
   <script src="algorithms/insertion.js"></script>
   <script src="algorithms/merge.js"></script>
   <script src="algorithms/quick.js"></script>
+  <script src="algorithms/heap.js"></script>
+  <script src="algorithms/shell.js"></script>
+  <script src="algorithms/radix.js"></script>
 
   <script src="script.js"></script>
 </body>

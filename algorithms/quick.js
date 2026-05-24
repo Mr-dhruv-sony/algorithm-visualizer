@@ -18,15 +18,23 @@ async function partition(arr, low, high) {
 
   for (let j = low; j < high; j += 1) {
     colorBar(j, "compare");
+    incrementComparisons();
     playTone(arr[j], 0.035, "square", 0.018);
     await sleep(getDelay());
 
     if (arr[j] < pivot) {
       i += 1;
-      swap(arr, i, j);
-      updateBar(i, arr[i]);
-      updateBar(j, arr[j]);
-      playTone(arr[i], 0.05, "triangle", 0.03);
+
+      if (i !== j) {
+        swap(arr, i, j);
+        incrementSwaps();
+        incrementWrites(2);
+        updateBar(i, arr[i]);
+        updateBar(j, arr[j]);
+        playTone(arr[i], 0.05, "triangle", 0.03);
+        await sleep(getDelay());
+      }
+
       colorBar(i, "sorted");
     }
 
@@ -35,9 +43,15 @@ async function partition(arr, low, high) {
     }
   }
 
-  swap(arr, i + 1, high);
-  updateBar(i + 1, arr[i + 1]);
-  updateBar(high, arr[high]);
+  if (i + 1 !== high) {
+    swap(arr, i + 1, high);
+    incrementSwaps();
+    incrementWrites(2);
+    updateBar(i + 1, arr[i + 1]);
+    updateBar(high, arr[high]);
+    await sleep(getDelay());
+  }
+
   playTone(arr[i + 1], 0.06, "triangle", 0.03);
   colorBar(high, "default");
   colorBar(i + 1, "sorted");
